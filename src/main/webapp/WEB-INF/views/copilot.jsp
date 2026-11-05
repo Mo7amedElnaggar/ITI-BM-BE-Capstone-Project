@@ -1,5 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<% request.setAttribute("pageTitle", "Ask Operations Copilot"); request.setAttribute("pageSubtitle", "Get grounded answers from approved internal knowledge."); %>
+<%
+    request.setAttribute("pageTitle", "Ask Operations Copilot");
+    request.setAttribute("pageSubtitle", "Get grounded answers from approved internal knowledge.");
+%>
 <!doctype html>
 <html lang="en">
     <head>

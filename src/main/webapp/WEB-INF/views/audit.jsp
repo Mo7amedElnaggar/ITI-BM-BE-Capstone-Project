@@ -1,5 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<% request.setAttribute("pageTitle", "Audit trail"); request.setAttribute("pageSubtitle", "Traceable records for actions, approvals, and Copilot activity."); %>
+<%
+    request.setAttribute("pageTitle", "Audit trail");
+    request.setAttribute("pageSubtitle", "Traceable records for actions, approvals, and Copilot activity.");
+%>
 <!doctype html>
 <html lang="en">
     <head>

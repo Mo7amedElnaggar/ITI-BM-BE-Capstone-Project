@@ -1,7 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
 <%
-request.setAttribute("pageTitle", "Operations overview");
-request.setAttribute("pageSubtitle", "A clear view of your work, approvals, and knowledge activity.");
+    request.setAttribute("pageTitle", "Operations overview");
+    request.setAttribute("pageSubtitle", "A clear view of your work, approvals, and knowledge activity.");
 %>
 <!doctype html>
 <html lang="en">

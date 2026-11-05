@@ -1,5 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<% request.setAttribute("pageTitle", "Knowledge base"); request.setAttribute("pageSubtitle", "Approved documents used to ground Copilot answers."); %>
+<%
+    request.setAttribute("pageTitle", "Knowledge base");
+    request.setAttribute("pageSubtitle", "Approved documents used to ground Copilot answers.");
+%>
 <!doctype html>
 <html lang="en">
     <head>

@@ -1,5 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<% request.setAttribute("pageTitle", "Approval queue"); request.setAttribute("pageSubtitle", "Review requests requiring an authorized decision."); %>
+<%
+    request.setAttribute("pageTitle", "Approval queue");
+    request.setAttribute("pageSubtitle", "Review requests requiring an authorized decision.");
+%>
 <!doctype html>
 <html lang="en">
     <head>
