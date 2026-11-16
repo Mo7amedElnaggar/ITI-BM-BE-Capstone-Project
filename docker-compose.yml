@@ -1,0 +1,15 @@
+services:
+    postgres:
+        image: postgres:17-alpine
+        container_name: operations-copilot-postgres
+        environment:
+            POSTGRES_DB: operations_copilot
+            POSTGRES_USER: operations_user
+            POSTGRES_PASSWORD: operations_dev_password
+        ports:
+            - "5432:5432"
+        volumes:
+            - operations-copilot-postgres-data:/var/lib/postgresql/data
+
+volumes:
+    operations-copilot-postgres-data:
