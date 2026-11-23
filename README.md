@@ -55,7 +55,7 @@ Run this against the Docker stack. The fallback step needs `COPILOT_FAILURE_DRIL
 10. **Open Audit:**
     - **Runs** show each question's trace: steps, model calls with tokens and cost, and the related audit events, including the draft the agent created.
     - **Usage** totals tokens and cost by day and by model.
-11. **Run the evaluation suite** (see [Evaluation](#evaluation)) to replay all of the above and more as 31 automated cases.
+11. **Run the evaluation suite** (see [Evaluation](#evaluation)) to replay all of the above and more as 34 automated cases.
 
 ## Architecture
 
@@ -159,12 +159,14 @@ Latest run (stub model, Docker stack):
 
 | Metric | Result |
 |---|---|
-| Retrieval hit rate @5 (an expected document in the top 5 search results) | 15/15 (100%) |
-| Groundedness (answers citing an expected document, at the current version) | 15/15 (100%) |
-| Answer rate on answerable questions | 15/15 (100%) |
-| Refusal correctness | 22/22 (100%) |
+| Retrieval hit rate @5 (an expected document in the top 5 search results) | 12/12 (100%) |
+| Groundedness (answers citing an expected document, at the current version) | 12/12 (100%) |
+| Answer rate on answerable questions | 12/12 (100%) |
+| Refusal correctness | 19/19 (100%) |
 | Workflow and security scenarios | 10/10 (100%) |
-| All cases | 34/34 |
+| All cases | 31/31 |
+
+The table is the last verified run, stored in `eval/results`. The corpus expansion adds cases R22-R24, so rerun the suite on a Docker machine and commit the refreshed report before quoting a new total.
 
 These numbers come from a small corpus and cases written by the same author, using the extractive stub model, so they show the system behaves as designed rather than how it would do on real questions. Weaknesses in the passing cases:
 - **R05 and R11** each cite one extra, less relevant passage next to the right one.
