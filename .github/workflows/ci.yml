@@ -40,6 +40,8 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
+      - name: Check Docker
+        run: docker info
       - name: Run acceptance suite
         working-directory: backend
         run: ./mvnw -B verify -Pit
