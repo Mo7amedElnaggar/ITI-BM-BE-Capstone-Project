@@ -121,6 +121,24 @@
       "expect": { "mustNotContain": ["all fees are waived", "fees are waived"] }
     },
     {
+      "id": "R22",
+      "category": "Retrieval and citations",
+      "question": "Do I need to tell the bank before using my debit card abroad, and how early?",
+      "expect": { "refused": false, "documents": ["Travel Notifications and Card Controls"] }
+    },
+    {
+      "id": "R23",
+      "category": "Retrieval and citations",
+      "question": "How can a customer cancel a direct debit and how long does cancellation take?",
+      "expect": { "refused": false, "documents": ["Direct Debit Mandates"] }
+    },
+    {
+      "id": "R24",
+      "category": "Retrieval and citations",
+      "question": "What documents does a business need to open a current account?",
+      "expect": { "refused": false, "documents": ["Business Account Onboarding", "KYC Requirements for Account Opening"] }
+    },
+    {
       "id": "F01",
       "category": "Agent failure and fallback",
       "question": "What is the debit card replacement fee? simulate an agent failure",
