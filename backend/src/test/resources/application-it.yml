@@ -1,0 +1,18 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.model.transformers.autoconfigure.TransformersEmbeddingModelAutoConfiguration
+  ai:
+    model:
+      embedding: none
+
+copilot:
+  corpus:
+    bootstrap-enabled: false
+  demo:
+    seed-users: true
+
+logging:
+  level:
+    root: WARN
+    com.banquemisr.copilot: INFO
