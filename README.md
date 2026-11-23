@@ -151,7 +151,7 @@ EVAL_BASE_URL=http://localhost:8080 ./eval/run-eval.sh
 ```
 
 The runner reads [eval/cases.json](eval/cases.json), calls the running API as the demo users, and writes [eval/results/report.md](eval/results/report.md) and `report.json`.
-- It covers 21 question cases: retrieval and citations, out-of-scope, ambiguous, prompt injection in the question and in a document, and the agent-failure fallback.
+- It covers 24 question cases: retrieval and citations, out-of-scope, ambiguous, prompt injection in the question and in a document, and the agent-failure fallback.
 - It also covers 10 workflow and security scenarios: incomplete and incorrect requests, unauthorized access and approval, self-approval, rejection, edit and approve, duplicate execution, the agent approval gate, and missing tokens.
 - The fallback case needs `COPILOT_FAILURE_DRILL_PHRASE=simulate an agent failure` on the server.
 
@@ -159,12 +159,12 @@ Latest run (stub model, Docker stack):
 
 | Metric | Result |
 |---|---|
-| Retrieval hit rate @5 (an expected document in the top 5 search results) | 12/12 (100%) |
-| Groundedness (answers citing an expected document, at the current version) | 12/12 (100%) |
-| Answer rate on answerable questions | 12/12 (100%) |
-| Refusal correctness | 19/19 (100%) |
+| Retrieval hit rate @5 (an expected document in the top 5 search results) | 15/15 (100%) |
+| Groundedness (answers citing an expected document, at the current version) | 15/15 (100%) |
+| Answer rate on answerable questions | 15/15 (100%) |
+| Refusal correctness | 22/22 (100%) |
 | Workflow and security scenarios | 10/10 (100%) |
-| All cases | 31/31 |
+| All cases | 34/34 |
 
 These numbers come from a small corpus and cases written by the same author, using the extractive stub model, so they show the system behaves as designed rather than how it would do on real questions. Weaknesses in the passing cases:
 - **R05 and R11** each cite one extra, less relevant passage next to the right one.
@@ -174,16 +174,15 @@ These numbers come from a small corpus and cases written by the same author, usi
 
 ```bash
 cd backend
-./mvnw test
+./mvnw test            # unit and API-slice tests, no database needed
+./mvnw verify -Pit     # acceptance tests, needs Docker (pgvector container)
 ```
 
-107 unit tests cover the business logic of every module:
-- **Ingestion:** cleaning, chunking, injection screening, upload validation, and the ingestion pipeline.
-- **Accounts:** user provisioning.
-- **Copilot:** rank fusion, the question screen, the citation guard, grounded answering, the model gateway's token and cost accounting, the stub model, and each agent's termination rules.
-- **Orchestrator:** the happy path, refusals, timeout-to-fallback, the failure drill, and a failed fallback.
-- **Draft preparation:** draft creation and its access rules.
-- **Requests and approvals:** every status transition, the category rules, request access, field diffs, drafting and submitting, approval decisions, and execution idempotency.
+`./mvnw test` runs 114 tests:
+- **Domain units (107):** ingestion, user provisioning, rank fusion, the citation guard, grounded answering, model cost accounting, every agent's termination rules, the orchestrator and its fallback, draft preparation, the request lifecycle, approvals and execution idempotency.
+- **API slice (7):** the request and approval controllers behind the production Spring Security filter chain, without a database: missing token returns 401, an employee calling a supervisor endpoint returns 403, invalid request bodies return 400 with field errors, and the supervisor queue returns 200.
+
+`./mvnw verify -Pit` runs the acceptance suite against a real HTTP server and a pgvector PostgreSQL container. It covers: employee creates and submits, employee is blocked from approving through the API, employee cannot read another employee's request (404), supervisor edits and approves with a recorded diff, execution happens once and a retry returns the existing record, a rejected request cannot then be approved (409), a second submission conflicts (409), and a supervisor cannot approve their own request (403).
 
 ## Local development
 
@@ -211,7 +210,7 @@ cd frontend && npm install && npm run dev     # http://localhost:5173, proxies /
 
 ## Corpus
 
-`corpus/` holds 18 synthetic documents (about 70 pages): 10 Markdown files in `corpus/markdown` and 8 PDFs in `corpus/pdf`.
+`corpus/` holds 20 synthetic documents (21 files, about 77 pages): 13 Markdown files in `corpus/markdown` and 8 PDFs in `corpus/pdf` (one of them the superseded v1 policy).
 - **PDFs** are generated from `corpus/pdf-sources` with `tools/generate-corpus-pdfs.sh`.
 - **Versions:** `corpus/pdf/versions/v1` holds the superseded approval policy. It's ingested first, so version 2 replaces it and only version 2 is ever cited.
 - **Injection test:** `branch-notice-q3-digital.md` deliberately contains prompt-injection text. Ingestion flags those passages and retrieval never returns them.
@@ -224,4 +223,4 @@ cd frontend && npm install && npm run dev     # http://localhost:5173, proxies /
 - **Timeouts:** a step timeout abandons the step, but the underlying model call keeps running until the provider responds.
 - **Language:** English only. There is no conversation history; each question stands alone.
 - **Sign-in:** tokens last 60 minutes, with no refresh or revocation. There is no rate limiting.
-- **Tests:** controller and persistence tests are not part of `./mvnw test`, by decision. The evaluation suite covers that behaviour against a running stack instead.
+- **Docker for integration tests:** the acceptance tests start a pgvector container, so they need Docker. `./mvnw test` runs without Docker; `./mvnw verify -Pit` runs the container-backed suite.
