@@ -1,0 +1,49 @@
+<%
+    boolean supervisor = request.isUserInRole("SUPERVISOR");
+%>
+<aside class="sidebar">
+    <a class="brand" href="/dashboard">
+        <span class="brand-mark">BM</span>
+        <span>
+            Operations<br>
+            <b>Copilot</b>
+        </span>
+    </a>
+
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+        <a class="${activePage == 'dashboard' ? 'active' : ''}" href="/dashboard">
+            <span>▦</span> Overview
+        </a>
+        <a class="${activePage == 'copilot' ? 'active' : ''}" href="/copilot">
+            <span>✦</span> Ask Copilot
+        </a>
+        <a class="${activePage == 'knowledge' ? 'active' : ''}" href="/knowledge">
+            <span>▤</span> Knowledge Base
+        </a>
+        <% if (supervisor) { %>
+        <a class="${activePage == 'approvals' ? 'active' : ''}" href="/approvals">
+            <span>✓</span> Approvals <em>3</em>
+        </a>
+        <a class="${activePage == 'audit' ? 'active' : ''}" href="/audit">
+            <span>◷</span> Audit Trail
+        </a>
+        <% } %>
+    </nav>
+
+    <div class="sidebar-footer">
+        <div class="secure-note"><span>●</span> Secure internal workspace</div>
+        <div class="user-card">
+            <div class="avatar">BM</div>
+            <div>
+                <b>${pageContext.request.userPrincipal.name}</b>
+                <small><%= supervisor ? "Supervisor access" : "Employee access" %>
+                </small>
+            </div>
+            <form action="/logout" method="post">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                <button type="submit" aria-label="Sign out">↪</button>
+            </form>
+        </div>
+    </div>
+</aside>
