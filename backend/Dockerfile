@@ -11,7 +11,7 @@ RUN useradd --create-home --uid 10001 copilot \
     && mkdir -p /models /data/uploads \
     && chown -R copilot:copilot /models /data
 WORKDIR /app
-COPY --from=build /app/target/copilot-0.1.0.jar app.jar
+COPY --from=build /app/target/iti-bm-be-capstone-project-0.1.0.jar app.jar
 USER copilot
 ENV MODEL_CACHE_DIR=/models \
     UPLOADS_DIR=/data/uploads \
