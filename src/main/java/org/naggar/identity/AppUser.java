@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 
-@Entity
+@Entity(name = "IdentityAppUser")
 @Table(name = "app_user")
 public class AppUser {
 

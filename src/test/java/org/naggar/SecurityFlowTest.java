@@ -49,7 +49,7 @@ class SecurityFlowTest {
 
     @Test
     void authenticatedUserCanReadTheirProfile() throws Exception {
-        mockMvc.perform(get("/api/auth/me").with(user("employee").roles("EMPLOYEE")))
+        mockMvc.perform(get("/api/session/me").with(user("employee").roles("EMPLOYEE")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.username").value("employee"))
                 .andExpect(jsonPath("$.roles[0]").value("ROLE_EMPLOYEE"));
