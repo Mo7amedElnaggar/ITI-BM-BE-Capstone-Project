@@ -48,6 +48,7 @@ public class SecurityConfig {
                         "/api/auth/login",
                         "/api/auth/me",
                         "/api/users/**",
+                        "/api/requests/**",
                         "/api/audit/**",
                         "/api/approvals/**",
                         "/api/search",
