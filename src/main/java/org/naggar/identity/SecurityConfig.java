@@ -51,6 +51,7 @@ public class SecurityConfig {
                         "/api/requests/**",
                         "/api/audit/**",
                         "/api/approvals/**",
+                        "/api/copilot/**",
                         "/api/search",
                         "/api/documents/**",
                         "/actuator/**",
