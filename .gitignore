@@ -40,3 +40,6 @@ build/
 
 ### Uploaded documents (copilot.uploads.dir) ###
 /data/
+
+### Evaluation output (eval/run-eval.sh) ###
+/eval/results/
