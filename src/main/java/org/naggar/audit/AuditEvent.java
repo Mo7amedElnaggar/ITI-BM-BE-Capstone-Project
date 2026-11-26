@@ -32,7 +32,12 @@ public class AuditEvent {
     protected AuditEvent() {
     }
 
-    public AuditEvent(String action, AppUser actor, String resourceType, String resourceId, String detail, String runId) {
+    public AuditEvent(String action,
+                      AppUser actor,
+                      String resourceType,
+                      String resourceId,
+                      String detail,
+                      String runId) {
         this.id = UUID.randomUUID();
         this.action = action;
         this.actor = actor;
