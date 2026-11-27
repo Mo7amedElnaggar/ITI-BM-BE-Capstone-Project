@@ -5,81 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b7fd25c3-5e29-4518-9e58-73dcfbd055cf" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/frontend/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/.env.development" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/.env.mock" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/.env.production" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/.oxlintrc.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/nginx.conf" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/public/favicon.svg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/public/mockServiceWorker.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/client.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/endpoints.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/api/types.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/auth/AuthProvider.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/auth/context.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/auth/guards.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Badge.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Button.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Card.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Dialog.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Field.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Layout.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/States.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Toast.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/toast-context.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/approvals/ApprovalQueuePage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/approvals/ReviewPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/audit/AuditPages.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/auth/LoginPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/AgentTrace.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/AnswerCard.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/CopilotPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/session-context.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/session.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/documents/DocumentsPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/errors/ErrorPages.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestDetailPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestEditorPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestForm.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestListPages.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/components.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/hooks.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/payload.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/schema.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/useRequestForm.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/features/users/UsersPage.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/index.css" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/layout/AppLayout.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/lib/cn.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/lib/diff.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/lib/format.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/lib/labels.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/main.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/browser.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/copilotEngine.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/db.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/audit.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/copilot.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/documents.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/identity.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/workflow.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/http.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/knowledge.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/rules.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/src/router.tsx" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.app.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.node.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/frontend/vite.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-database.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-database.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/naggar/identity/JwtAuthenticationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/org/naggar/identity/JwtAuthenticationTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -2,6 +2,7 @@ package org.naggar.identity;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -27,11 +28,13 @@ class JwtAuthenticationTest {
     @Test
     void employeeCanLogInAndReadTheirProfileWithTheIssuedToken() throws Exception {
         String response = mockMvc.perform(post("/api/auth/login")
+                        .header(HttpHeaders.ORIGIN, "http://localhost:5173")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {"username":"employee1","password":"Employee@123"}
                                 """))
                 .andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN, "http://localhost:5173"))
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
                 .andExpect(jsonPath("$.expiresAt").exists())
                 .andExpect(jsonPath("$.user.username").value("employee1"))
