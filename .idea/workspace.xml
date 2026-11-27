@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b7fd25c3-5e29-4518-9e58-73dcfbd055cf" name="Changes" comment="" />
+    <list default="true" id="b7fd25c3-5e29-4518-9e58-73dcfbd055cf" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -19,6 +21,65 @@
         <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
       </MavenGeneralSettings>
     </option>
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.000000897552709" />
+      <entry key="S5" value="1.003812624065532" />
+      <entry key="S10" value="1.0617464498212823" />
+      <entry key="S30" value="1.3952488947215582" />
+      <entry key="S60" value="1.6286882333251977" />
+      <entry key="M2" value="1.7928986273952034" />
+      <entry key="M5" value="1.9113539209835493" />
+      <entry key="M10" value="1.9546485850738737" />
+      <entry key="M15" value="1.9695324635944318" />
+      <entry key="M30" value="1.9846483959233527" />
+      <entry key="H1" value="1.9922945106788372" />
+      <entry key="H2" value="1.996139804785873" />
+      <entry key="H4" value="1.9980680361507792" />
+      <entry key="D1" value="1.9996777465183873" />
+      <entry key="W1" value="1.9999539574290741" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="3.938680464951787E-4" />
+      <entry key="MS500" value="0.20848276095624102" />
+      <entry key="S2" value="0.6757217327679336" />
+      <entry key="S5" value="0.8580041729361944" />
+      <entry key="S10" value="0.9804607602078144" />
+      <entry key="S30" value="1.3564775640689426" />
+      <entry key="S60" value="1.6052996300631477" />
+      <entry key="M2" value="1.7797965056702991" />
+      <entry key="M5" value="1.9057065411793945" />
+      <entry key="M10" value="1.9517505622399238" />
+      <entry key="M15" value="1.9675834086613067" />
+      <entry key="M30" value="1.9836652148244935" />
+      <entry key="H1" value="1.9918007313069905" />
+      <entry key="H2" value="1.9958923646882623" />
+      <entry key="H4" value="1.997944178096447" />
+      <entry key="D1" value="1.99965708430764" />
+      <entry key="W1" value="1.999951005213989" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -37,11 +98,18 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;
   }
 }</component>
   <component name="RunManager">
     <configuration name="BMCopilotApplication" type="Application" factoryName="Application">
+      <envs>
+        <env name="COPILOT_DEMO_SEED_USERS" value="true" />
+      </envs>
       <option name="MAIN_CLASS_NAME" value="org.naggar.BMCopilotApplication" />
       <module name="iti-bm-be-capstone-project" />
       <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED" />
