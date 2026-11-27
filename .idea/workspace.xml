@@ -5,7 +5,81 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b7fd25c3-5e29-4518-9e58-73dcfbd055cf" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/frontend/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.env.development" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.env.mock" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.env.production" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.oxlintrc.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/index.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/nginx.conf" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/public/favicon.svg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/public/mockServiceWorker.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/App.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/api/client.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/api/endpoints.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/api/types.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/auth/AuthProvider.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/auth/context.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/auth/guards.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Badge.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Button.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Card.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Dialog.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Field.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Layout.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/States.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/Toast.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/components/ui/toast-context.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/approvals/ApprovalQueuePage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/approvals/ReviewPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/audit/AuditPages.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/auth/LoginPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/AgentTrace.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/AnswerCard.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/CopilotPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/session-context.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/copilot/session.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/documents/DocumentsPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/errors/ErrorPages.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestDetailPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestEditorPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestForm.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/RequestListPages.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/components.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/hooks.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/payload.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/schema.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/requests/useRequestForm.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/features/users/UsersPage.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/index.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/layout/AppLayout.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/lib/cn.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/lib/diff.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/lib/format.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/lib/labels.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/main.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/browser.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/copilotEngine.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/db.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/audit.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/copilot.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/documents.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/identity.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/handlers/workflow.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/http.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/knowledge.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/mocks/rules.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/src/router.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.app.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.node.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/vite.config.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application-database.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-database.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -24,61 +98,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="0.0" />
-      <entry key="S5" value="0.0" />
-      <entry key="S10" value="0.0" />
-      <entry key="S30" value="0.0" />
-      <entry key="S60" value="0.0" />
-      <entry key="M2" value="0.0" />
-      <entry key="M5" value="0.0" />
-      <entry key="M10" value="0.0" />
-      <entry key="M15" value="0.0" />
-      <entry key="M30" value="0.0" />
-      <entry key="H1" value="0.0" />
-      <entry key="H2" value="0.0" />
-      <entry key="H4" value="0.0" />
-      <entry key="D1" value="0.0" />
-      <entry key="W1" value="0.0" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000000897552709" />
-      <entry key="S5" value="1.003812624065532" />
-      <entry key="S10" value="1.0617464498212823" />
-      <entry key="S30" value="1.3952488947215582" />
-      <entry key="S60" value="1.6286882333251977" />
-      <entry key="M2" value="1.7928986273952034" />
-      <entry key="M5" value="1.9113539209835493" />
-      <entry key="M10" value="1.9546485850738737" />
-      <entry key="M15" value="1.9695324635944318" />
-      <entry key="M30" value="1.9846483959233527" />
-      <entry key="H1" value="1.9922945106788372" />
-      <entry key="H2" value="1.996139804785873" />
-      <entry key="H4" value="1.9980680361507792" />
-      <entry key="D1" value="1.9996777465183873" />
-      <entry key="W1" value="1.9999539574290741" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000000008524" />
+      <entry key="S10" value="1.0000009232341978" />
+      <entry key="S30" value="1.0097372718339195" />
+      <entry key="S60" value="1.09867761566799" />
+      <entry key="M2" value="1.3141299343710973" />
+      <entry key="M5" value="1.6292797107349437" />
+      <entry key="M10" value="1.7932715239657502" />
+      <entry key="M15" value="1.8569350564807143" />
+      <entry key="M30" value="1.9257078677858983" />
+      <entry key="H1" value="1.9621371356443418" />
+      <entry key="H2" value="1.9808858932844031" />
+      <entry key="H4" value="1.9903968362653444" />
+      <entry key="D1" value="1.9983930306505318" />
+      <entry key="W1" value="1.9997702746895245" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="4.6499898794898647E-122" />
+      <entry key="S2" value="4.643691839026232E-31" />
+      <entry key="S5" value="7.38580528333984E-13" />
+      <entry key="S10" value="9.107379166607551E-7" />
+      <entry key="S30" value="0.01325691751047892" />
+      <entry key="S60" value="0.15875718593090557" />
+      <entry key="M2" value="0.559762050027675" />
+      <entry key="M5" value="1.1998313312062168" />
+      <entry key="M10" value="1.5486676724760784" />
+      <entry key="M15" value="1.6863828329722304" />
+      <entry key="M30" value="1.8364541582955818" />
+      <entry key="H1" value="1.9164689863236812" />
+      <entry key="H2" value="1.9577853913714331" />
+      <entry key="H4" value="1.9787791999047284" />
+      <entry key="D1" value="1.9964473320154748" />
+      <entry key="W1" value="1.9994920860266752" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.938680464951787E-4" />
-      <entry key="MS500" value="0.20848276095624102" />
-      <entry key="S2" value="0.6757217327679336" />
-      <entry key="S5" value="0.8580041729361944" />
-      <entry key="S10" value="0.9804607602078144" />
-      <entry key="S30" value="1.3564775640689426" />
-      <entry key="S60" value="1.6052996300631477" />
-      <entry key="M2" value="1.7797965056702991" />
-      <entry key="M5" value="1.9057065411793945" />
-      <entry key="M10" value="1.9517505622399238" />
-      <entry key="M15" value="1.9675834086613067" />
-      <entry key="M30" value="1.9836652148244935" />
-      <entry key="H1" value="1.9918007313069905" />
-      <entry key="H2" value="1.9958923646882623" />
-      <entry key="H4" value="1.997944178096447" />
-      <entry key="D1" value="1.99965708430764" />
-      <entry key="W1" value="1.999951005213989" />
+      <entry key="MS100" value="0.026096497482136535" />
+      <entry key="MS500" value="0.48229909229206913" />
+      <entry key="S2" value="0.8333532071592185" />
+      <entry key="S5" value="0.9296760532137792" />
+      <entry key="S10" value="0.9641988016719647" />
+      <entry key="S30" value="1.0103103753191576" />
+      <entry key="S60" value="1.2478946966171072" />
+      <entry key="M2" value="1.86484839619716" />
+      <entry key="M5" value="2.822810635527753" />
+      <entry key="M10" value="3.3380638897425623" />
+      <entry key="M15" value="3.5405440633263416" />
+      <entry key="M30" value="3.7606715860529265" />
+      <entry key="H1" value="3.877833333210078" />
+      <entry key="H2" value="3.938277776523337" />
+      <entry key="H4" value="3.9689774752739098" />
+      <entry key="D1" value="3.994807015791922" />
+      <entry key="W1" value="3.9992575906394627" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -90,22 +164,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.BMCopilotApplication.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.BMCopilotApplication.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
-  <component name="RunManager">
+}]]></component>
+  <component name="RunManager" selected="Application.BMCopilotApplication">
     <configuration name="BMCopilotApplication" type="Application" factoryName="Application">
       <envs>
         <env name="COPILOT_DEMO_SEED_USERS" value="true" />
@@ -113,6 +188,13 @@
       <option name="MAIN_CLASS_NAME" value="org.naggar.BMCopilotApplication" />
       <module name="iti-bm-be-capstone-project" />
       <option name="VM_PARAMETERS" value="--enable-native-access=ALL-UNNAMED" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BMCopilotApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="iti-bm-be-capstone-project" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.naggar.BMCopilotApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
