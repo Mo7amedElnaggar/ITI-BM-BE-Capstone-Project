@@ -10,6 +10,7 @@ docker compose up --build
 
 - App: http://localhost:3000 (nginx serves the frontend and proxies `/api` to the backend)
 - Backend: http://localhost:8081 (health: `/actuator/health/readiness`)
+- Swagger UI: http://localhost:8081/swagger-ui.html (call `POST /api/auth/login`, then paste the `accessToken` into "Authorize")
 - Postgres (pgvector): `localhost:5432`, database `operations_copilot`
 
 The first start downloads the embedding model and ingests `corpus/`, so the backend takes a minute or two to report healthy. The corpus is copied into the backend image; run `docker compose up --build` after changing it.
