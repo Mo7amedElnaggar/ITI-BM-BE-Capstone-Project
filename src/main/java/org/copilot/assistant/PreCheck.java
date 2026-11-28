@@ -28,10 +28,19 @@ public class PreCheck {
     }
 
     public Optional<String> beforeSearch(String question) {
+        return beforeSearch(question, question);
+    }
+
+    /**
+     * Screens what the user typed for injection, and the text that will be searched for vagueness. For a follow-up
+     * the search text includes the earlier questions, so "What about the fees?" is specific enough in context, while
+     * a follow-up with no content of its own ("tell me more") is still too vague.
+     */
+    public Optional<String> beforeSearch(String question, String searchText) {
         if (injectionDetector.isSuspicious(question) || ACTION_REQUEST.matcher(question.toLowerCase(Locale.ROOT)).find()) {
             return Optional.of(INJECTION);
         }
-        if (QueryTerms.of(question).size() < 2) {
+        if (QueryTerms.of(searchText).size() < 2 || QueryTerms.of(question).isEmpty()) {
             return Optional.of(TOO_VAGUE);
         }
         return Optional.empty();
@@ -40,5 +49,18 @@ public class PreCheck {
     public Optional<String> afterSearch(List<Evidence> evidence) {
         boolean relevant = evidence.stream().anyMatch(item -> item.similarity() >= minSimilarity);
         return relevant ? Optional.empty() : Optional.of(NO_EVIDENCE);
+    }
+
+    /**
+     * The follow-up's own terms when no relevant passage mentions any of them, otherwise an empty list. Evidence found
+     * only through the earlier questions does not address the follow-up, so the copilot must refuse instead of
+     * repeating the earlier answer.
+     */
+    public List<String> followUpTermsNotCovered(String followUp, List<Evidence> evidence) {
+        List<String> terms = QueryTerms.of(followUp);
+        boolean covered = evidence.stream()
+                .filter(item -> item.similarity() >= minSimilarity)
+                .anyMatch(item -> terms.stream().anyMatch(term -> QueryTerms.mentions(item.content(), term)));
+        return covered ? List.of() : terms;
     }
 }

@@ -12,6 +12,8 @@ export interface Exchange {
 export interface CopilotSessionValue {
   exchanges: Exchange[]
   busy: boolean
+  /** True once a question was answered or refused: the next question is sent as a follow-up. */
+  inConversation: boolean
   ask: (question: string) => Promise<void>
   clear: () => void
 }

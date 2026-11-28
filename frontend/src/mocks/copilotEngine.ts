@@ -251,6 +251,8 @@ export function runCopilot(
     response: {
       runId,
       question,
+      previousRunId: null,
+      standaloneQuestion: null,
       answer: refused ? null : answer,
       refused,
       refusalReason: refused ? refusalReason : null,

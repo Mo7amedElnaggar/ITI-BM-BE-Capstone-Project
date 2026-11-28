@@ -22,7 +22,13 @@ public final class CopilotDtos {
     public record AskRequest(
             @NotBlank(message = "Ask a question between 3 and 1000 characters.")
             @Size(min = 3, max = 1000, message = "Ask a question between 3 and 1000 characters.")
-            String question) {
+            String question,
+            @Size(max = 64, message = "The previous run ID is too long.")
+            String previousRunId) {
+
+        public AskRequest(String question) {
+            this(question, null);
+        }
     }
 
     public record PrepareRequest(@NotBlank(message = "The run ID is required.") @Size(max = 64) String runId) {
@@ -53,7 +59,12 @@ public final class CopilotDtos {
         }
     }
 
-    public record AskResponse(String runId, String question, String answer, boolean refused, String refusalReason,
+    /**
+     * previousRunId and standaloneQuestion are set when the question is a follow-up. standaloneQuestion is the
+     * question the agents actually worked on: the follow-up together with the earlier questions it refers to.
+     */
+    public record AskResponse(String runId, String question, String previousRunId, String standaloneQuestion,
+                              String answer, boolean refused, String refusalReason,
                               Mode mode, List<Citation> citations, ValidationVerdict verdict, RequestCategory suggestedCategory,
                               List<AgentStep> steps, UsageTotals usage, long latencyMs, Instant createdAt) {
     }

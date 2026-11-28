@@ -79,6 +79,7 @@ function RunsTab() {
                   <div className="flex flex-wrap gap-1">
                     <Badge tone={run.refused ? 'amber' : 'green'}>{run.refused ? 'Refused' : 'Answered'}</Badge>
                     {run.mode === 'FALLBACK' && <Badge tone="red">Fallback</Badge>}
+                    {run.previousRunId && <Badge tone="neutral">Follow-up</Badge>}
                   </div>
                 </Td>
                 <Td className="text-right tabular-nums">{formatDuration(run.latencyMs)}</Td>
@@ -264,6 +265,19 @@ export function RunTracePage() {
         </Link>
         <p className="font-mono text-sm text-slate-500">{run.runId}</p>
         <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">{run.question}</h1>
+        {run.previousRunId && (
+          <p className="mt-2 text-sm text-slate-500">
+            Follow-up to{' '}
+            <Link to={`/audit/runs/${run.previousRunId}`} className="font-mono text-brand-700 hover:underline">
+              {run.previousRunId}
+            </Link>
+            {run.standaloneQuestion && (
+              <>
+                . Searched as: <span className="text-slate-700">{run.standaloneQuestion}</span>
+              </>
+            )}
+          </p>
+        )}
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-500">
           <Badge tone={run.refused ? 'amber' : 'green'}>{run.refused ? 'Refused' : 'Answered'}</Badge>
           <Badge tone={run.mode === 'FALLBACK' ? 'red' : 'purple'}>{run.mode === 'FALLBACK' ? 'Fallback' : 'Orchestrated'}</Badge>

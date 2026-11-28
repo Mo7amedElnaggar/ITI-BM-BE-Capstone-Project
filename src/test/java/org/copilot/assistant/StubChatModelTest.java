@@ -25,6 +25,16 @@ class StubChatModelTest {
     }
 
     @Test
+    void aFollowUpIsAnsweredFromSentencesAboutTheFollowUpNotTheEarlierQuestion() {
+        AnswerDraft draft = stub.answer(prompt(
+                "What about the fees? (follow-up to: What documents are needed to replace a lost debit card?)",
+                "To replace a lost debit card the customer needs a valid national ID. The debit card replacement fee is EGP 50."));
+
+        assertThat(draft.refused()).isFalse();
+        assertThat(draft.answer()).contains("EGP 50").doesNotContain("national ID");
+    }
+
+    @Test
     void refusesWhenNoPassageCoversTheQuestion() {
         AnswerDraft draft = stub.answer(prompt("What is the bank's share price today?", "The debit card replacement fee is EGP 50."));
 

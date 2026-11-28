@@ -37,7 +37,18 @@ class WorkflowScenarios {
         results.add(duplicateExecution());
         results.add(agentCannotBypassApproval());
         results.add(unauthenticatedAccess());
+        results.add(followUpOnAnotherUsersRun());
         return results;
+    }
+
+    private CaseResult followUpOnAnotherUsersRun() {
+        Response first = api.post("/api/copilot/ask", employee1, Map.of("question", "What documents are needed to replace a lost debit card?"));
+        Map<String, Object> followUp = Map.of("question", "What about the fees?", "previousRunId", first.body().path("runId").asString());
+        Response byOtherEmployee = api.post("/api/copilot/ask", employee2, followUp);
+        Response unknownRun = api.post("/api/copilot/ask", employee1, Map.of("question", "What about the fees?", "previousRunId", "no-such-run"));
+        boolean passed = byOtherEmployee.status() == 404 && unknownRun.status() == 404;
+        return new CaseResult("W11", "Unauthorized access", "A follow-up cannot use another employee's conversation or an unknown run",
+                passed, "404 and 404", byOtherEmployee.status() + " and " + unknownRun.status());
     }
 
     private CaseResult incompleteRequest() {

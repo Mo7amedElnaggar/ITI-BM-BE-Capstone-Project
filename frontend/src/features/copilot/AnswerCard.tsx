@@ -1,7 +1,7 @@
 import { Fragment, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { ChevronDown, FilePlus2, FileText, GitBranch, Route, ShieldAlert, TriangleAlert } from 'lucide-react'
+import { ChevronDown, FilePlus2, FileText, GitBranch, MessagesSquare, Route, ShieldAlert, TriangleAlert } from 'lucide-react'
 import { copilotApi } from '@/api/endpoints'
 import type { AskResponse, Citation } from '@/api/types'
 import { Badge } from '@/components/ui/Badge'
@@ -105,6 +105,14 @@ export function AnswerCard({ response }: { response: AskResponse }) {
       </div>
 
       <div className="space-y-4 px-5 py-4">
+        {response.standaloneQuestion && (
+          <p className="flex items-start gap-2 text-xs text-slate-500">
+            <MessagesSquare className="mt-0.5 size-3.5 shrink-0" />
+            <span>
+              Follow-up. Searched as: <span className="text-slate-700">{response.standaloneQuestion}</span>
+            </span>
+          </p>
+        )}
         {response.mode === 'FALLBACK' && (
           <div className="flex items-start gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800">
             <TriangleAlert className="mt-0.5 size-4 shrink-0" />

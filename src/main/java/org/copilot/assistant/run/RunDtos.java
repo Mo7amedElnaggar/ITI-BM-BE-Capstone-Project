@@ -15,13 +15,14 @@ public final class RunDtos {
     private RunDtos() {
     }
 
-    public record RunSummary(String runId, UserRef user, String question, Mode mode, boolean refused, long latencyMs,
-                             int totalTokens, double estimatedCostUsd, Instant createdAt) {
+    public record RunSummary(String runId, UserRef user, String question, String previousRunId, String standaloneQuestion,
+                             Mode mode, boolean refused, long latencyMs, int totalTokens, double estimatedCostUsd,
+                             Instant createdAt) {
 
         public static RunSummary of(CopilotRun run) {
-            return new RunSummary(run.getRunId(), UserRef.of(run.getUser()), run.getQuestion(), run.getMode(),
-                    run.isRefused(), run.getLatencyMs(), run.getPromptTokens() + run.getCompletionTokens(),
-                    run.getCostUsd(), run.getCreatedAt());
+            return new RunSummary(run.getRunId(), UserRef.of(run.getUser()), run.getQuestion(), run.getPreviousRunId(),
+                    run.getStandaloneQuestion(), run.getMode(), run.isRefused(), run.getLatencyMs(),
+                    run.getPromptTokens() + run.getCompletionTokens(), run.getCostUsd(), run.getCreatedAt());
         }
     }
 

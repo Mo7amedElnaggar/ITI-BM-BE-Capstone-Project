@@ -6,7 +6,7 @@ import type {
   RequestCategory,
   RequestPayload,
 } from '@/api/types'
-import { db, newEvent, persist, ref } from '../db'
+import { db, newEvent, persist, ref, type MockRun } from '../db'
 import { preparationCall, runCopilot } from '../copilotEngine'
 import { passages } from '../knowledge'
 import { authenticate, badRequest, conflict, handle, notFound, unprocessable } from '../http'
@@ -45,6 +45,19 @@ function draftPayload(category: RequestCategory, question: string, branchCode: s
   }
 }
 
+const ownRun = (runId: string, userId: string) => db.runs.find((r) => r.response.runId === runId && r.user.id === userId)
+
+// Mirrors the backend: up to two earlier answered questions, oldest first, from the caller's own runs only.
+function earlierQuestions(latest: MockRun | undefined, userId: string): string[] {
+  const earlier: string[] = []
+  let current = latest
+  for (let walked = 0; current && walked < 6 && earlier.length < 2; walked++) {
+    if (!current.response.refused) earlier.unshift(current.response.question)
+    current = current.response.previousRunId ? ownRun(current.response.previousRunId, userId) : undefined
+  }
+  return earlier
+}
+
 export const copilotHandlers = [
   http.post(
     '/api/copilot/ask',
@@ -54,7 +67,14 @@ export const copilotHandlers = [
       const question = body.question?.trim() ?? ''
       if (question.length < 3 || question.length > 1000)
         throw badRequest('Invalid question.', [{ field: 'question', message: 'Ask a question between 3 and 1000 characters.' }])
-      const { response, modelCalls } = runCopilot(question, db.documents, [...passages, ...db.uploadedPassages])
+      const previous = body.previousRunId ? ownRun(body.previousRunId, user.id) : undefined
+      if (body.previousRunId && !previous) throw notFound('Copilot run not found.')
+      const earlier = earlierQuestions(previous, user.id)
+      const standalone = earlier.length > 0 ? `${question} (follow-up to: ${earlier.join('; ')})` : null
+      const { response, modelCalls } = runCopilot(standalone ?? question, db.documents, [...passages, ...db.uploadedPassages])
+      response.question = question
+      response.previousRunId = previous?.response.runId ?? null
+      response.standaloneQuestion = standalone
       db.runs.push({ response, user: ref(user), modelCalls })
       db.events.unshift(newEvent(response.refused ? 'COPILOT_REFUSED' : 'COPILOT_ANSWERED', ref(user), 'CopilotRun', response.runId, question, response.createdAt, response.runId))
       persist()
@@ -74,7 +94,7 @@ export const copilotHandlers = [
       if (!category) throw unprocessable('No service request category applies to this answer.')
       if (db.requests.some((r) => r.sourceRunId === run.response.runId && r.requester.id === user.id))
         throw conflict('A draft was already prepared from this answer.')
-      const { payload, missing } = draftPayload(category, run.response.question, user.branchCode)
+      const { payload, missing } = draftPayload(category, run.response.standaloneQuestion ?? run.response.question, user.branchCode)
       const firstSentence = run.response.answer?.split(/(?<=\.)\s/)[0]?.replace(/\s*\[\d+\]/g, '') ?? ''
       const draft = createDraft(
         user,

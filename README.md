@@ -17,4 +17,8 @@ The first start downloads the embedding model and ingests `corpus/`, so the back
 
 Demo users (seeded while `COPILOT_DEMO_SEED_USERS=true`): `employee1` / `Employee@123`, `employee2` / `Employee@123`, `supervisor1` / `Supervisor@123`, `supervisor2` / `Supervisor@123`.
 
+## Follow-up questions
+
+`POST /api/copilot/ask` accepts an optional `previousRunId` (the latest run of the conversation). The backend loads the earlier questions from its own records, using only the caller's runs and only answered questions, at most two back. It searches and validates the follow-up together with them, so "What about the fees?" works after a debit card question. Screening still applies to what the user typed. A follow-up that the documents found do not address is refused, and a `previousRunId` that does not belong to the caller returns 404. The response carries `previousRunId` and `standaloneQuestion` (what was searched); "New conversation" in the chat clears the context.
+
 Run the evaluation against the running stack with `./eval/run-eval.sh` (results go to `eval/results/`).

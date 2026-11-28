@@ -63,7 +63,7 @@ public class DraftPreparationService {
         AgentResult<RequestDraft> result;
         try {
             result = stepRunner.run(() -> preparationAgent.run(
-                    new PreparationRequest(run.getQuestion(), run.getAnswer(), category, user.getBranchCode())),
+                    new PreparationRequest(run.getEffectiveQuestion(), run.getAnswer(), category, user.getBranchCode())),
                     settings.preparationTimeout());
         } catch (StepFailure failure) {
             runLog.failed(AgentName.REQUEST_PREPARATION, failure.status(), failure.getMessage(), started);

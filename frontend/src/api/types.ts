@@ -100,11 +100,16 @@ export interface AgentStep {
 
 export interface AskRequest {
   question: string
+  /** The latest run of the conversation. The backend reads the earlier questions from its own records. */
+  previousRunId?: string
 }
 
 export interface AskResponse {
   runId: string
   question: string
+  previousRunId: string | null
+  /** For a follow-up: the question the agents worked on, including the earlier questions it refers to. */
+  standaloneQuestion: string | null
   answer: string | null
   refused: boolean
   refusalReason: string | null
@@ -356,6 +361,8 @@ export interface RunSummary {
   runId: string
   user: UserRef
   question: string
+  previousRunId: string | null
+  standaloneQuestion: string | null
   mode: CopilotMode
   refused: boolean
   latencyMs: number

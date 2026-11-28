@@ -18,7 +18,7 @@ const examples = [
 
 export function CopilotPage() {
   const user = useCurrentUser()
-  const { exchanges, busy, ask, clear } = useCopilotSession()
+  const { exchanges, busy, inConversation, ask, clear } = useCopilotSession()
   const [question, setQuestion] = useState('')
   const endRef = useRef<HTMLDivElement>(null)
 
@@ -41,8 +41,8 @@ export function CopilotPage() {
           <p className="text-sm text-slate-500">Answers come only from approved documents and always cite their source.</p>
         </div>
         {exchanges.length > 0 && (
-          <Button variant="ghost" size="sm" icon={<Eraser className="size-4" />} onClick={clear}>
-            Clear conversation
+          <Button variant="ghost" size="sm" icon={<Eraser className="size-4" />} onClick={clear} disabled={busy}>
+            New conversation
           </Button>
         )}
       </div>
@@ -110,7 +110,7 @@ export function CopilotPage() {
             }}
             rows={1}
             maxLength={1000}
-            placeholder="Ask a question about a banking product or procedure…"
+            placeholder={inConversation ? 'Ask a follow-up question, or start a new conversation for a new topic…' : 'Ask a question about a banking product or procedure…'}
             className="max-h-40 min-h-11 flex-1 resize-none border-0 bg-transparent px-3 py-2.5 text-sm focus:outline-none"
           />
           <Button type="submit" className="size-10 !px-0" disabled={question.trim().length < 3 || busy} aria-label="Ask">
@@ -120,6 +120,7 @@ export function CopilotPage() {
         <p className="flex items-center gap-1.5 px-3 pb-1 text-[11px] text-slate-400">
           <ShieldCheck className="size-3" />
           Do not enter full card or account numbers. Questions and answers are logged for audit.
+          {inConversation && ' Follow-ups use your last two answered questions in this conversation.'}
         </p>
       </form>
     </div>

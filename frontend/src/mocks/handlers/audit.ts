@@ -7,6 +7,8 @@ const toSummary = (run: MockRun): RunSummary => ({
   runId: run.response.runId,
   user: run.user,
   question: run.response.question,
+  previousRunId: run.response.previousRunId,
+  standaloneQuestion: run.response.standaloneQuestion,
   mode: run.response.mode,
   refused: run.response.refused,
   latencyMs: run.response.latencyMs,

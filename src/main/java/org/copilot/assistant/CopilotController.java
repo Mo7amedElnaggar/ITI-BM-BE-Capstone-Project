@@ -29,7 +29,7 @@ public class CopilotController {
 
     @PostMapping("/ask")
     public AskResponse ask(@Valid @RequestBody AskRequest request, @AuthenticationPrincipal Jwt jwt) {
-        return orchestrator.ask(currentUser.from(jwt), request.question());
+        return orchestrator.ask(currentUser.from(jwt), request.question(), request.previousRunId());
     }
 
     @PostMapping("/prepare-request")

@@ -93,7 +93,8 @@ class DraftPreparationServiceTest {
     }
 
     private static CopilotRun run(AppUser owner, boolean refused, RequestCategory category) {
-        AskResponse response = new AskResponse("run-1", "Customer lost their debit card, what now?", refused ? null : "Block it first [1].",
+        AskResponse response = new AskResponse("run-1", "Customer lost their debit card, what now?", null, null,
+                refused ? null : "Block it first [1].",
                 refused, refused ? "Not covered." : null, Mode.ORCHESTRATED, List.of(), null, category, List.of(),
                 new UsageTotals(0, 0, 0, 0), 10, Instant.now());
         return new CopilotRun(owner, response);

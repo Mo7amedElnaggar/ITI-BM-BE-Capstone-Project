@@ -7,6 +7,7 @@ import org.copilot.assistant.CopilotDtos.Mode;
 import org.copilot.assistant.CopilotDtos.StepStatus;
 import org.copilot.assistant.CopilotDtos.UsageTotals;
 import org.copilot.assistant.CopilotDtos.ValidationVerdict;
+import org.copilot.assistant.FollowUpContext.Conversation;
 import org.copilot.assistant.GroundedAnswerService.AnswerResult;
 import org.copilot.assistant.StepRunner.StepFailure;
 import org.copilot.assistant.agent.AgentMessages.RetrievalRequest;
@@ -51,6 +52,7 @@ public class CopilotOrchestrator {
     }
 
     private final PreCheck preCheck;
+    private final FollowUpContext followUps;
     private final KnowledgeRetrievalAgent retrievalAgent;
     private final PolicyValidationAgent validationAgent;
     private final GroundedAnswerService groundedAnswers;
@@ -61,11 +63,12 @@ public class CopilotOrchestrator {
     private final AuditService audit;
     private final CopilotProperties.Agents settings;
 
-    public CopilotOrchestrator(PreCheck preCheck, KnowledgeRetrievalAgent retrievalAgent, PolicyValidationAgent validationAgent,
-                               GroundedAnswerService groundedAnswers, FallbackAnswerService fallback,
-                               CategorySchemaCatalog catalog, StepRunner stepRunner, RunRecorder recorder,
-                               AuditService audit, CopilotProperties properties) {
+    public CopilotOrchestrator(PreCheck preCheck, FollowUpContext followUps, KnowledgeRetrievalAgent retrievalAgent,
+                               PolicyValidationAgent validationAgent, GroundedAnswerService groundedAnswers,
+                               FallbackAnswerService fallback, CategorySchemaCatalog catalog, StepRunner stepRunner,
+                               RunRecorder recorder, AuditService audit, CopilotProperties properties) {
         this.preCheck = preCheck;
+        this.followUps = followUps;
         this.retrievalAgent = retrievalAgent;
         this.validationAgent = validationAgent;
         this.groundedAnswers = groundedAnswers;
@@ -78,27 +81,43 @@ public class CopilotOrchestrator {
     }
 
     public AskResponse ask(AppUser user, String question) {
+        return ask(user, question, null);
+    }
+
+    /**
+     * Answers a question. With a previousRunId the question is a follow-up: the earlier questions of that conversation
+     * are added to what the agents search and validate, while screening still applies to what the user typed.
+     */
+    public AskResponse ask(AppUser user, String question, String previousRunId) {
         Instant createdAt = Instant.now();
         String text = question.trim();
+        Optional<Conversation> conversation = followUps.resolve(user, previousRunId);
+        boolean followUp = conversation.map(Conversation::hasContext).orElse(false);
+        String followUpText = followUp ? withoutDrillPhrase(text) : null;
+        String standalone = followUp ? conversation.get().standalone(followUpText, this::withoutDrillPhrase) : null;
         RunLog runLog = new RunLog();
 
         Outcome outcome;
-        Optional<String> screened = preCheck.beforeSearch(text);
+        Optional<String> screened = preCheck.beforeSearch(text, followUp ? standalone : text);
         if (screened.isPresent()) {
             runLog.succeeded(AgentName.ORCHESTRATOR, "Question screening refused the question before retrieval", 1, createdAt, List.of());
             skipRemaining(runLog, "Skipped: the question did not pass screening");
             outcome = Outcome.refusal(screened.get(), screeningVerdict(screened.get()), Mode.ORCHESTRATED);
         } else {
-            runLog.succeeded(AgentName.ORCHESTRATOR, "Planned retrieve → validate → answer", 1, createdAt, List.of());
+            String plan = followUp
+                    ? "Follow-up using %d earlier question(s): planned retrieve → validate → answer".formatted(conversation.get().earlierQuestions().size())
+                    : "Planned retrieve → validate → answer";
+            runLog.succeeded(AgentName.ORCHESTRATOR, plan, 1, createdAt, List.of());
             try {
-                outcome = orchestrate(text, runLog);
+                outcome = orchestrate(followUp ? standalone : text, isDrill(text), followUpText, runLog);
             } catch (StepFailure failure) {
                 skipRemaining(runLog, "Skipped after orchestration failure");
-                outcome = fallBack(withoutDrillPhrase(text), runLog);
+                outcome = fallBack(followUp ? standalone : withoutDrillPhrase(text), followUpText, runLog);
             }
         }
 
-        AskResponse response = new AskResponse(runId(), text, outcome.answer(), outcome.refusalReason() != null,
+        AskResponse response = new AskResponse(runId(), text, conversation.map(Conversation::previousRunId).orElse(null),
+                standalone, outcome.answer(), outcome.refusalReason() != null,
                 outcome.refusalReason(), outcome.mode(), outcome.citations(), outcome.verdict(), outcome.suggestedCategory(),
                 runLog.steps(), UsageTotals.of(runLog.steps()), Instant.now().toEpochMilli() - createdAt.toEpochMilli(), createdAt);
         recorder.saveRun(user, response, runLog);
@@ -113,13 +132,20 @@ public class CopilotOrchestrator {
         return response;
     }
 
-    private Outcome orchestrate(String question, RunLog runLog) {
+    private Outcome orchestrate(String question, boolean drill, String followUpText, RunLog runLog) {
         RetrievalResult retrieved = step(runLog, AgentName.KNOWLEDGE_RETRIEVAL, settings.retrievalTimeout(), () -> {
-            if (isDrill(question)) {
+            if (drill) {
                 throw new StepFailure(StepStatus.TIMED_OUT, "Failure drill: simulated retrieval timeout", null);
             }
             return retrievalAgent.run(new RetrievalRequest(question));
         });
+
+        Optional<Outcome> offTopic = followUpNotCovered(followUpText, retrieved.evidence(), Mode.ORCHESTRATED);
+        if (offTopic.isPresent()) {
+            runLog.skipped(AgentName.POLICY_VALIDATION, "Skipped: no relevant passage mentions what the follow-up asks about");
+            runLog.skipped(AgentName.ANSWER_GENERATION, "Skipped: the follow-up is not covered, refusal returned");
+            return offTopic.get();
+        }
 
         ValidationVerdict verdict = step(runLog, AgentName.POLICY_VALIDATION, settings.validationTimeout(),
                 () -> validationAgent.run(new ValidationRequest(question, retrieved.evidence())));
@@ -133,17 +159,31 @@ public class CopilotOrchestrator {
         return outcome(answer, retrieved.evidence(), verdict, Mode.ORCHESTRATED);
     }
 
-    private Outcome fallBack(String question, RunLog runLog) {
+    private Outcome fallBack(String question, String followUpText, RunLog runLog) {
         try {
             FallbackAnswerService.Result result = step(runLog, AgentName.FALLBACK_ANSWER, settings.answerTimeout(),
                     () -> fallback.answer(question));
             if (result.answer() == null) {
                 return Outcome.refusal(result.refusalReason(), null, Mode.FALLBACK);
             }
-            return outcome(result.answer(), result.evidence(), null, Mode.FALLBACK);
+            return followUpNotCovered(followUpText, result.evidence(), Mode.FALLBACK)
+                    .orElseGet(() -> outcome(result.answer(), result.evidence(), null, Mode.FALLBACK));
         } catch (StepFailure failure) {
             return Outcome.refusal(MODEL_UNAVAILABLE, null, Mode.FALLBACK);
         }
+    }
+
+    private Optional<Outcome> followUpNotCovered(String followUpText, List<Evidence> evidence, Mode mode) {
+        if (followUpText == null) {
+            return Optional.empty();
+        }
+        List<String> missing = preCheck.followUpTermsNotCovered(followUpText, evidence);
+        if (missing.isEmpty()) {
+            return Optional.empty();
+        }
+        ValidationVerdict verdict = new ValidationVerdict(false,
+                List.of("The documents found for this conversation do not mention: " + String.join(", ", missing)), List.of(), 0);
+        return Optional.of(Outcome.refusal(PreCheck.NO_EVIDENCE, verdict, mode));
     }
 
     private <T> T step(RunLog runLog, AgentName agent, Duration timeout, Supplier<AgentResult<T>> work) {

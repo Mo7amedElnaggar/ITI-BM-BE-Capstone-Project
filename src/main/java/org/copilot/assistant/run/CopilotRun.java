@@ -31,6 +31,8 @@ public class CopilotRun {
     private AppUser user;
 
     private String question;
+    private String previousRunId;
+    private String standaloneQuestion;
 
     @Enumerated(EnumType.STRING)
     private Mode mode;
@@ -61,6 +63,8 @@ public class CopilotRun {
         this.runId = response.runId();
         this.user = user;
         this.question = response.question();
+        this.previousRunId = response.previousRunId();
+        this.standaloneQuestion = response.standaloneQuestion();
         this.mode = response.mode();
         this.refused = response.refused();
         this.refusalReason = response.refusalReason();
@@ -95,6 +99,19 @@ public class CopilotRun {
 
     public String getQuestion() {
         return question;
+    }
+
+    public String getPreviousRunId() {
+        return previousRunId;
+    }
+
+    public String getStandaloneQuestion() {
+        return standaloneQuestion;
+    }
+
+    /** The question the agents worked on: the standalone form of a follow-up, otherwise the question as asked. */
+    public String getEffectiveQuestion() {
+        return standaloneQuestion != null ? standaloneQuestion : question;
     }
 
     public Mode getMode() {

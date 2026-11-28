@@ -75,8 +75,9 @@ public class StubChatModel implements ChatModel {
         if (terms.isEmpty()) {
             return AnswerDraft.refusal(NO_MATCH);
         }
+        List<String> focus = followUpTerms(userPrompt);
         List<Pick> chosen = passages(userPrompt).stream()
-                .map(passage -> pick(passage, terms))
+                .map(passage -> pick(passage, terms, focus))
                 .flatMap(Optional::stream)
                 .sorted(Comparator.comparingDouble(Pick::coverage).reversed())
                 .limit(MAX_PASSAGES)
@@ -104,13 +105,18 @@ public class StubChatModel implements ChatModel {
         return new ValidationVerdict(false, List.of(missing), List.of(), Math.round(best * 50) / 100.0);
     }
 
-    private Optional<Pick> pick(Passage passage, List<String> terms) {
+    /**
+     * For a follow-up, only sentences that mention what the follow-up itself asks about are used, ranked by how much
+     * of the whole conversation they cover. Otherwise the earlier answer would simply be repeated.
+     */
+    private Optional<Pick> pick(Passage passage, List<String> terms, List<String> focus) {
         List<String> sentences = Arrays.stream(passage.text().trim().split("(?<=[.!?])\\s+"))
                 .map(sentence -> sentence.replaceAll("\\s+", " ").trim())
                 .filter(sentence -> !sentence.isEmpty())
                 .toList();
         List<String> best = sentences.stream()
                 .filter(sentence -> matchCount(sentence, terms) > 0)
+                .filter(sentence -> focus.isEmpty() || matchCount(sentence, focus) > 0)
                 .sorted(Comparator.comparingLong((String sentence) -> matchCount(sentence, terms)).reversed())
                 .limit(MAX_SENTENCES)
                 .sorted(Comparator.comparingInt(sentences::indexOf))
@@ -126,6 +132,14 @@ public class StubChatModel implements ChatModel {
     private static List<String> questionTerms(String userPrompt) {
         Matcher question = QUESTION.matcher(userPrompt);
         return question.find() ? QueryTerms.of(question.group(1)) : List.of();
+    }
+
+    private static List<String> followUpTerms(String userPrompt) {
+        Matcher question = QUESTION.matcher(userPrompt);
+        if (!question.find() || !question.group(1).contains(FollowUpContext.MARKER)) {
+            return List.of();
+        }
+        return QueryTerms.of(FollowUpContext.followUpPart(question.group(1)));
     }
 
     private static List<Passage> passages(String userPrompt) {

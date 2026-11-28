@@ -57,10 +57,20 @@ public final class EvaluationRunner {
     private QuestionOutcome evaluate(JsonNode testCase) {
         String question = testCase.path("question").asString();
         JsonNode expect = testCase.path("expect");
-        Response ask = api.post("/api/copilot/ask", employee, Map.of("question", question));
-        JsonNode body = ask.body();
-
         List<String> problems = new ArrayList<>();
+        Map<String, Object> request = new LinkedHashMap<>();
+        request.put("question", question);
+        if (testCase.has("previous")) {
+            Response previous = api.post("/api/copilot/ask", employee, Map.of("question", testCase.path("previous").asString()));
+            if (previous.body().path("refused").asBoolean(true)) {
+                problems.add("the earlier question was not answered");
+            }
+            request.put("previousRunId", previous.body().path("runId").asString());
+        }
+        Response ask = api.post("/api/copilot/ask", employee, request);
+        JsonNode body = ask.body();
+        String searched = body.path("standaloneQuestion").asString(question);
+
         boolean refused = body.path("refused").asBoolean();
         boolean refusalExpected = expect.has("refused");
         boolean refusalCorrect = !refusalExpected || refused == expect.path("refused").asBoolean();
@@ -87,7 +97,7 @@ public final class EvaluationRunner {
         boolean hasDocuments = !expectedDocs.isEmpty();
         boolean answered = !refused && ask.status() == 200;
         boolean grounded = answered && cited.stream().anyMatch(expectedDocs::contains) && versionOk;
-        boolean hit = hasDocuments && topTitles(question).stream().anyMatch(expectedDocs::contains);
+        boolean hit = hasDocuments && topTitles(searched).stream().anyMatch(expectedDocs::contains);
         if (hasDocuments && answered && !grounded) {
             problems.add("cited " + cited + (versionOk ? "" : " with an outdated version"));
         }
@@ -101,7 +111,8 @@ public final class EvaluationRunner {
 
         String actual = refused ? "refused (" + body.path("mode").asString() + ")"
                 : "answered (" + body.path("mode").asString() + ") citing " + cited;
-        CaseResult result = new CaseResult(testCase.path("id").asString(), testCase.path("category").asString(), question,
+        String description = testCase.has("previous") ? question + " (after: " + testCase.path("previous").asString() + ")" : question;
+        CaseResult result = new CaseResult(testCase.path("id").asString(), testCase.path("category").asString(), description,
                 problems.isEmpty(), expectation(expect), problems.isEmpty() ? actual : actual + "; " + String.join("; ", problems));
         return new QuestionOutcome(result, hasDocuments, hit, answered, grounded, refusalExpected, refusalCorrect);
     }
