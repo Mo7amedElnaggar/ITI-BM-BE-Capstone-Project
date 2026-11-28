@@ -43,3 +43,10 @@ build/
 
 ### Evaluation output (eval/run-eval.sh) ###
 /eval/results/
+
+### Local Docker settings (copy from .env.example) ###
+.env
+
+### Frontend ###
+node_modules/
+frontend/dist/
