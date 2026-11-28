@@ -6,4 +6,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 MVN=./mvnw
 [ -x "$MVN" ] || MVN=mvn
-"$MVN" -q compile spring-boot:run -Dspring-boot.run.main-class=org.naggar.evaluation.EvaluationRunner
+"$MVN" -q compile spring-boot:run -Dspring-boot.run.main-class=org.copilot.evaluation.EvaluationRunner
